@@ -1,76 +1,60 @@
-  const lengthSlider = document.getElementById('lengthSlider');
-  const lengthValue = document.getElementById('lengthValue');
-  const passwordOutput = document.getElementById('passwordOutput');
-  const strengthBar = document.getElementById('strengthBar');
-  const strengthLabel = document.getElementById('strengthLabel');
-  const copyMsg = document.getElementById('copyMsg');
+  const lengthSlider = document.getElementById('length');
+    const lengthValue = document.getElementById('lengthValue');
+    const passwordField = document.getElementById('password');
+    const generateBtn = document.getElementById('generateBtn');
+    const copyBtn = document.getElementById('copyBtn');
+    const copiedMsg = document.getElementById('copiedMsg');
 
-  const charSets = {
-    uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-    lowercase: 'abcdefghijklmnopqrstuvwxyz',
-    numbers: '0123456789',
-    symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?'
-  };
+    const uppercaseBox = document.getElementById('uppercase');
+    const lowercaseBox = document.getElementById('lowercase');
+    const numbersBox = document.getElementById('numbers');
+    const symbolsBox = document.getElementById('symbols');
 
-  lengthSlider.addEventListener('input', () => {
-    lengthValue.textContent = lengthSlider.value;
-  });
+    const chars = {
+      uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+      lowercase: 'abcdefghijklmnopqrstuvwxyz',
+      numbers: '0123456789',
+      symbols: '!@#$%^&*()_+-=[]{}|;:,.<>?'
+    };
 
-  function generatePassword() {
-    const length = parseInt(lengthSlider.value);
-    let charPool = '';
-    if (document.getElementById('uppercase').checked) charPool += charSets.uppercase;
-    if (document.getElementById('lowercase').checked) charPool += charSets.lowercase;
-    if (document.getElementById('numbers').checked) charPool += charSets.numbers;
-    if (document.getElementById('symbols').checked) charPool += charSets.symbols;
-
-    if (!charPool) {
-      passwordOutput.value = '';
-      strengthLabel.textContent = 'Select an option';
-      strengthBar.style.width = '0%';
-      strengthBar.className = 'h-full w-0 rounded-full transition-all duration-300';
-      return;
-    }
-
-    const randomValues = new Uint32Array(length);
-    crypto.getRandomValues(randomValues);
-
-    let password = '';
-    for (let i = 0; i < length; i++) {
-      password += charPool[randomValues[i] % charPool.length];
-    }
-
-    passwordOutput.value = password;
-    updateStrength(length, charPool.length);
-  }
-
-  function updateStrength(length, poolSize) {
-    // Rough entropy estimate: bits = length * log2(poolSize)
-    const entropy = length * Math.log2(poolSize || 1);
-    let percent, color, label;
-
-    if (entropy < 40) {
-      percent = 25; color = 'bg-red-500'; label = 'Weak';
-    } else if (entropy < 60) {
-      percent = 50; color = 'bg-yellow-500'; label = 'Fair';
-    } else if (entropy < 90) {
-      percent = 75; color = 'bg-blue-500'; label = 'Strong';
-    } else {
-      percent = 100; color = 'bg-emerald-500'; label = 'Very Strong';
-    }
-
-    strengthBar.style.width = percent + '%';
-    strengthBar.className = 'h-full rounded-full transition-all duration-300 ' + color;
-    strengthLabel.textContent = label;
-  }
-
-  function copyPassword() {
-    if (!passwordOutput.value) return;
-    navigator.clipboard.writeText(passwordOutput.value).then(() => {
-      copyMsg.style.opacity = '1';
-      setTimeout(() => { copyMsg.style.opacity = '0'; }, 1500);
+    lengthSlider.addEventListener('input', () => {
+      lengthValue.textContent = lengthSlider.value;
     });
-  }
 
-  // Generate an initial password on load
-  generatePassword();
+    function generatePassword() {
+      let charPool = '';
+      if (uppercaseBox.checked) charPool += chars.uppercase;
+      if (lowercaseBox.checked) charPool += chars.lowercase;
+      if (numbersBox.checked) charPool += chars.numbers;
+      if (symbolsBox.checked) charPool += chars.symbols;
+
+      if (charPool === '') {
+        passwordField.value = 'Select an option!';
+        return;
+      }
+
+      const length = parseInt(lengthSlider.value);
+      let password = '';
+      const randomValues = new Uint32Array(length);
+      crypto.getRandomValues(randomValues);
+
+      for (let i = 0; i < length; i++) {
+        password += charPool[randomValues[i] % charPool.length];
+      }
+
+      passwordField.value = password;
+      copiedMsg.textContent = '';
+    }
+
+    copyBtn.addEventListener('click', () => {
+      if (!passwordField.value || passwordField.value === 'Click Generate' || passwordField.value === 'Select an option!') return;
+      navigator.clipboard.writeText(passwordField.value).then(() => {
+        copiedMsg.textContent = 'Copied to clipboard!';
+        setTimeout(() => copiedMsg.textContent = '', 1500);
+      });
+    });
+
+    generateBtn.addEventListener('click', generatePassword);
+
+    // Generate one on load
+    generatePassword();

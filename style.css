@@ -1,0 +1,99 @@
+  :root {
+    --bg: #10151c;
+    --panel: #171f29;
+    --accent: #4fd1c5;
+    --text: #e6edf3;
+    --muted: #7d8b9a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: var(--text);
+  }
+  .card {
+    background: var(--panel);
+    padding: 32px;
+    border-radius: 14px;
+    width: 380px;
+    max-width: 90vw;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+  h1 {
+    font-size: 20px;
+    margin: 0 0 20px;
+    text-align: center;
+    letter-spacing: 0.5px;
+  }
+  .output {
+    display: flex;
+    align-items: center;
+    background: #0d1319;
+    border: 1px solid #263140;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+  }
+  #password {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--accent);
+    font-size: 18px;
+    font-family: 'Consolas', monospace;
+    outline: none;
+    letter-spacing: 1px;
+  }
+  #copyBtn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 16px;
+    padding: 4px 8px;
+    transition: color 0.2s;
+  }
+  #copyBtn:hover { color: var(--accent); }
+  .setting {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 14px;
+  }
+  input[type="range"] { accent-color: var(--accent); flex: 1; margin-left: 12px; }
+  .checkboxes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0; }
+  .checkboxes label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  input[type="checkbox"] { accent-color: var(--accent); width: 16px; height: 16px; }
+  button#generateBtn {
+    width: 100%;
+    padding: 12px;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: #0d1319;
+    font-weight: 600;
+    font-size: 15px;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  button#generateBtn:hover { opacity: 0.9; }
+  .copied {
+    text-align: center;
+    font-size: 12px;
+    color: var(--accent);
+    height: 16px;
+    margin-top: 8px;
+  }
